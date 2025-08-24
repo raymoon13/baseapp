@@ -1,0 +1,26 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { actions } from "astro:actions";
+
+const res = Astro.getActionResult(actions.login)
+if (res?.data?.success) {
+	console.log("redirecting to dashboard");
+	return Astro.redirect("/dashboard");
+}
+
+const message = Astro.url.searchParams.get("code")
+
+---
+{message === "E400" ? <p>You must be logged in to access this page.</p> : null}
+
+<p>Invitation</p>
+
+<Layout>
+	<form method="post" action={actions.login}>
+		<label for="email">email</label>
+		<input type="email" id="email" name="email" required />
+		<label for="password">password</label>
+		<input type="password" id="password" name="password" required />
+		<button type="submit">Login</button>
+	</form>
+</Layout>
